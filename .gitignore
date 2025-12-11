@@ -1,0 +1,20 @@
+﻿# Python virtual environment (QUAN TRỌNG)
+venv/
+env/
+.env
+
+# Visual Studio files (Sửa lỗi Permission denied hồi nãy)
+.vs/
+*.slnx
+*.user
+*.suo
+
+# Build & Cache
+__pycache__/
+*.pyc
+bin/
+obj/
+
+# Map data
+hcmc_map_graphml/
+*.graphml

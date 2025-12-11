@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản đồ tìm đường thông minh</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Cài đặt chung --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Bản đồ --- */
+        #map {
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* --- Panel điều khiển --- */
+        #controls {
+            position: absolute;
+            top: 20px;
+            right: 20px; /* <--- ĐÃ CHUYỂN SANG PHẢI */
+            width: 360px;
+            max-width: calc(100% - 40px);
+            background: #ffffff;
+            padding: 20px;
+            z-index: 1000;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .header-title i {
+                color: #4285F4;
+            }
+
+        /* --- Input Styles --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+            .input-group i {
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #757575;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 12px 12px 12px 40px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.2s, box-shadow 0.2s;
+            }
+
+                .input-group input:focus {
+                    border-color: #4285F4;
+                    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+                }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-size: 14px;
+        }
+
+            button:active {
+                transform: scale(0.98);
+            }
+
+        #a-star {
+            background-color: #4285F4;
+            color: white;
+        }
+
+            #a-star:hover {
+                background-color: #3367D6;
+            }
+
+        #ucs {
+            background-color: #34A853;
+            color: white;
+        }
+
+            #ucs:hover {
+                background-color: #2D8E47;
+            }
+
+        /* --- Checkbox Option --- */
+        .option-group {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+        }
+
+            .option-group input {
+                margin-right: 8px;
+                width: 16px;
+                height: 16px;
+                accent-color: #EA4335;
+                cursor: pointer;
+            }
+
+        /* --- Mobile Responsive --- */
+        /* Trên điện thoại vẫn để ở dưới đáy cho dễ bấm */
+        @media (max-width: 480px) {
+            #controls {
+                top: auto;
+                bottom: 0;
+                right: 0;
+                left: 0;
+                width: 100%;
+                max-width: 100%;
+                border-radius: 20px 20px 0 0;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <div class="header-title">
+            <i class="fa-solid fa-map-location-dot"></i>
+            Tìm kiếm lộ trình
+        </div>
+
+        <div class="input-group">
+            <i class="fa-regular fa-circle-dot" style="color: #4285F4;"></i>
+            <input id="addressInputStart" placeholder="Điểm bắt đầu..." autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-location-dot" style="color: #EA4335;"></i>
+            <input id="addressInputEnd" placeholder="Điểm đến..." autocomplete="off">
+        </div>
+
+        <label class="option-group" for="avoidTolls">
+            <input type="checkbox" id="avoidTolls" checked>
+            <span>Né Trạm Thu Phí (Toll)</span>
+        </label>
+
+        <div class="btn-group">
+            <button id="a-star">
+                <i class="fa-solid fa-star"></i> A-Star
+            </button>
+            <button id="ucs">
+                <i class="fa-solid fa-route"></i> UCS
+            </button>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
